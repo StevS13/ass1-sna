@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>{{ data.day }}</h1>
+        <h2>{{ data.date }}</h2>
+        <p id="clock">{{ data.time }}</p>
+    </div>
+
+    <script>
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById("clock").innerText =
+                now.toLocaleTimeString();
+        }, 1000);
+    </script>
+</body>
+</html>
